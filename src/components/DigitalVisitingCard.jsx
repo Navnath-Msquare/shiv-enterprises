@@ -100,18 +100,18 @@ export function DigitalVisitingCard({ compact = false }) {
         </div>
 
         {/* Center Brand Identity */}
-        <div className="px-4 sm:px-8 pt-2 sm:pt-3 pb-3 sm:pb-4 flex flex-col items-center text-center">
-          <div className="flex items-center justify-center gap-3 sm:gap-5">
+        <div className="px-3 sm:px-8 pt-2 sm:pt-3 pb-3 sm:pb-4 flex flex-col items-center text-center">
+          <div className="flex items-center justify-center gap-2.5 sm:gap-5">
             <ShivEmblem
-              className="w-16 h-20 sm:w-20 sm:h-24 shrink-0"
+              className="w-13 h-16 sm:w-20 sm:h-24 shrink-0"
               lightMode
               showPrecisionRing={false}
             />
-            <div className="text-left">
-              <h3 className="font-display font-black text-4xl sm:text-6xl tracking-tight text-[#D62828] leading-[0.9]">
+            <div className="text-left min-w-0">
+              <h3 className="font-display font-black text-[clamp(1.85rem,7.5vw,3.75rem)] tracking-tight text-[#D62828] leading-[0.9]">
                 SHIV
               </h3>
-              <p className="font-display font-extrabold text-xl sm:text-3xl tracking-[0.08em] text-[#D62828] leading-tight mt-0.5">
+              <p className="font-display font-extrabold text-[clamp(0.95rem,3.8vw,1.875rem)] tracking-[0.06em] sm:tracking-[0.08em] text-[#D62828] leading-tight mt-0.5">
                 ENTERPRISES
               </p>
             </div>
@@ -167,11 +167,11 @@ export function DigitalVisitingCard({ compact = false }) {
         </div>
 
         {/* Bottom Email Strip */}
-        <div className="bg-white px-4 py-2 sm:py-2.5 flex items-center justify-center text-[#991B1B] text-[11px] sm:text-sm font-bold">
+        <div className="bg-white px-3 sm:px-4 py-2 sm:py-2.5 flex items-center justify-center text-[#991B1B] text-[10px] sm:text-sm font-bold">
           <button
             type="button"
             onClick={() => copyValue('email', CARD_INFO.emailLower)}
-            className="hover:underline tracking-wide font-mono cursor-pointer"
+            className="hover:underline tracking-wide font-mono cursor-pointer break-all text-center"
             title="Click to copy Email"
           >
             EMAIL : {CARD_INFO.email}

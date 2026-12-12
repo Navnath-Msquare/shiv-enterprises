@@ -102,7 +102,7 @@ export function HeroSection() {
   return (
     <section
       id="top"
-      className="relative min-h-[92svh] sm:min-h-screen flex flex-col justify-between pt-16 sm:pt-20 overflow-hidden bg-[#090C12]"
+      className="relative min-h-[600px] sm:min-h-[680px] md:min-h-[760px] xl:min-h-screen flex flex-col justify-between pt-16 sm:pt-20 overflow-hidden bg-[#090C12]"
     >
       {/* Full-Screen Automatic 6-Image Sliding Background */}
       <HeroSlidingShowcase
@@ -118,24 +118,24 @@ export function HeroSection() {
       <SparkCanvas density={20} />
 
       {/* Animated Brand & Per-Slide Dynamic Titles */}
-      <div className="relative z-20 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-10 pb-36 sm:pt-16 sm:pb-40 my-auto pointer-events-none">
-        <div className="max-w-2xl space-y-5 pointer-events-auto">
+      <div className="relative z-20 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-8 pb-44 sm:pt-14 sm:pb-40 lg:pt-16 lg:pb-44 my-auto pointer-events-none">
+        <div className="max-w-2xl space-y-4 sm:space-y-5 pointer-events-auto">
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, ease: 'easeOut' }}
-            className="flex items-center gap-4 sm:gap-5"
+            className="flex items-center gap-3 sm:gap-5"
           >
             <div className="relative shrink-0">
               <div className="absolute inset-0 rounded-full bg-[#D62828]/35 blur-xl" />
-              <ShivEmblem className="relative w-16 h-18 sm:w-20 sm:h-22" animateDraw />
+              <ShivEmblem className="relative w-13 h-15 sm:w-18 sm:h-20 lg:w-20 lg:h-22" animateDraw />
             </div>
-            <div>
+            <div className="min-w-0">
               <motion.h1
                 initial={{ opacity: 0, x: -16 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.6, delay: 0.12 }}
-                className="font-display font-black text-4xl sm:text-5xl lg:text-6xl tracking-tight leading-[1.02]"
+                className="font-display font-black text-[clamp(1.65rem,6.5vw,3.75rem)] tracking-tight leading-[1.04]"
               >
                 <span className="bg-gradient-to-b from-[#FF4D4D] via-[#D62828] to-[#991B1B] bg-clip-text text-transparent drop-shadow-[0_4px_24px_rgba(214,40,40,0.45)]">
                   SHIV
@@ -146,7 +146,7 @@ export function HeroSection() {
           </motion.div>
 
           {/* Animated Per-Slide Headline + Description */}
-          <div className="min-h-[150px] sm:min-h-[140px]">
+          <div className="min-h-[148px] sm:min-h-[140px]">
             <AnimatePresence mode="wait">
               <motion.div
                 key={currentSlide.id}

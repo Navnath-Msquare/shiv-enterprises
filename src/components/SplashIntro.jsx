@@ -56,7 +56,7 @@ export function SplashIntro({ onComplete }) {
             initial={{ opacity: 0, scale: 0.7, rotate: -45 }}
             animate={{ opacity: 1, scale: 1, rotate: 0 }}
             transition={{ duration: 0.8, ease: 'easeOut' }}
-            className="absolute w-36 h-36 sm:w-44 sm:h-44 rounded-full border border-[#D62828]/40"
+            className="absolute w-32 h-32 sm:w-44 sm:h-44 rounded-full border border-[#D62828]/40"
           />
           <motion.div
             initial={{ opacity: 0, scale: 0.85 }}
@@ -66,11 +66,11 @@ export function SplashIntro({ onComplete }) {
               scale: { duration: 0.6 },
               rotate: { duration: 16, repeat: Infinity, ease: 'linear' },
             }}
-            className="absolute w-44 h-44 sm:w-52 sm:h-52 rounded-full border border-dashed border-amber-400/30"
+            className="absolute w-40 h-40 sm:w-52 sm:h-52 rounded-full border border-dashed border-amber-400/30"
           />
 
-          <div className="relative p-4">
-            <ShivEmblem className="w-24 h-28 sm:w-28 sm:h-32" animateDraw />
+          <div className="relative p-3 sm:p-4">
+            <ShivEmblem className="w-20 h-24 sm:w-28 sm:h-32" animateDraw />
           </div>
         </div>
 
@@ -81,7 +81,7 @@ export function SplashIntro({ onComplete }) {
           transition={{ duration: 0.55, delay: 0.35 }}
           className="space-y-1.5"
         >
-          <h1 className="font-display font-black text-4xl sm:text-6xl tracking-tight leading-none">
+          <h1 className="font-display font-black text-[clamp(1.85rem,7.5vw,3.75rem)] tracking-tight leading-none">
             <span className="bg-gradient-to-b from-[#FF4D4D] via-[#D62828] to-[#991B1B] bg-clip-text text-transparent drop-shadow-[0_4px_24px_rgba(214,40,40,0.5)]">
               SHIV
             </span>{' '}

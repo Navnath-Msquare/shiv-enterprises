@@ -136,7 +136,7 @@ export function WorkshopGallery() {
         </div>
 
         {/* Animated Image Grid */}
-        <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <motion.div layout className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
           <AnimatePresence mode="popLayout">
             {filtered.map((item) => {
               const globalIdx = GALLERY_ITEMS.findIndex((g) => g.id === item.id)

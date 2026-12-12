@@ -82,8 +82,8 @@ export function Navbar() {
             <ShivBrandLockup compact />
           </a>
 
-          {/* Desktop Segmented Sliding Button Menu */}
-          <div className="hidden lg:flex items-center p-1.5 rounded-full bg-[#111723]/90 border border-white/15 shadow-inner shadow-black/50 gap-1">
+          {/* Desktop & iPad Pro Segmented Sliding Button Menu */}
+          <div className="hidden lg:flex items-center p-1 sm:p-1.5 rounded-full bg-[#111723]/90 border border-white/15 shadow-inner shadow-black/50 gap-0.5 xl:gap-1">
             {NAV_LINKS.map((item) => {
               const isActive = activeHref === item.href
               return (
@@ -91,7 +91,7 @@ export function Navbar() {
                   key={item.href}
                   href={item.href}
                   onClick={(e) => handleNavClick(e, item.href)}
-                  className={`relative px-4 py-2 rounded-full text-sm font-semibold transition-colors duration-200 select-none ${
+                  className={`relative px-3 xl:px-4 py-2 rounded-full text-xs xl:text-sm font-semibold whitespace-nowrap transition-colors duration-200 select-none ${
                     isActive
                       ? 'text-white'
                       : 'text-slate-300 hover:text-white hover:bg-white/5'

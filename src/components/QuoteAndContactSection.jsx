@@ -61,57 +61,57 @@ export function QuoteAndContactSection() {
         </motion.div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-stretch">
-          {/* Left Panel: Proprietor, Direct Contact, Tax Info & Actions */}
+          {/* Left Panel: White Card with Red Hover Border */}
           <motion.div
             initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, amount: 0.15 }}
-            className="lg:col-span-6 rounded-2xl bg-[#141C2B] hover:bg-[#192235] border border-white/15 hover:border-[#D62828] hover:shadow-[0_18px_42px_-10px_rgba(214,40,40,0.35)] p-6 sm:p-8 flex flex-col justify-between gap-6 shadow-2xl relative overflow-hidden transition-all duration-300"
+            className="lg:col-span-6 rounded-2xl bg-white hover:bg-red-50/40 border-2 border-slate-200 hover:border-[#D62828] hover:shadow-[0_18px_42px_-10px_rgba(214,40,40,0.38)] p-5 sm:p-8 flex flex-col justify-between gap-6 shadow-2xl relative overflow-hidden transition-all duration-300"
           >
-            <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#D62828] via-amber-400 to-[#D62828]" />
+            <div className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-[#D62828] via-amber-500 to-[#D62828]" />
 
             <div className="space-y-6">
               {/* Proprietor Header */}
-              <div className="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-white/10">
+              <div className="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-slate-200">
                 <div>
-                  <span className="block text-[11px] font-mono uppercase tracking-widest text-slate-400">
+                  <span className="block text-[11px] font-mono uppercase tracking-widest text-slate-500 font-semibold">
                     Proprietor
                   </span>
-                  <h3 className="text-2xl sm:text-3xl font-extrabold text-white mt-0.5">
+                  <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-0.5">
                     {CONTACT_DETAILS.proprietor}
                   </h3>
                 </div>
-                <span className="px-3.5 py-1.5 rounded-full bg-[#D62828]/15 border border-[#D62828]/40 text-red-200 font-mono text-xs font-bold">
+                <span className="px-3.5 py-1.5 rounded-full bg-red-100 border border-red-200 text-[#B91C1C] font-mono text-xs font-bold">
                   {CONTACT_DETAILS.brandName}
                 </span>
               </div>
 
               {/* Direct Mobile Numbers */}
               <div className="space-y-2.5">
-                <p className="text-xs font-mono uppercase tracking-wider text-slate-400">
+                <p className="text-xs font-mono uppercase tracking-wider text-slate-500 font-semibold">
                   Direct Mobile Numbers (Tap to Call)
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {CONTACT_DETAILS.phones.map((ph, idx) => (
                     <div
                       key={ph.display}
-                      className="rounded-xl bg-[#0C111C] hover:bg-[#1E1A26] border border-white/10 hover:border-[#D62828] p-4 transition-all duration-300 group"
+                      className="rounded-xl bg-slate-50 hover:bg-red-50 border border-slate-200 hover:border-[#D62828] p-4 transition-all duration-300 group"
                     >
                       <div className="flex items-center justify-between gap-2 mb-1">
-                        <span className="text-[11px] font-mono uppercase tracking-wider text-slate-400">
+                        <span className="text-[11px] font-mono uppercase tracking-wider text-slate-500 font-semibold">
                           {idx === 0 ? 'Primary' : 'Alternate'}
                         </span>
                         <button
                           type="button"
                           onClick={() => copyText(`ph-${idx}`, ph.display)}
-                          className="text-[11px] font-mono font-semibold text-amber-400 hover:text-amber-300 cursor-pointer"
+                          className="text-[11px] font-mono font-bold text-[#D62828] hover:text-[#991B1B] cursor-pointer"
                         >
                           {copiedKey === `ph-${idx}` ? 'Copied' : 'Copy'}
                         </button>
                       </div>
                       <a
                         href={`tel:${ph.tel}`}
-                        className="block font-mono font-extrabold text-white text-lg group-hover:text-amber-300 transition-colors"
+                        className="block font-mono font-extrabold text-slate-900 text-base xl:text-lg whitespace-nowrap group-hover:text-[#D62828] transition-colors"
                       >
                         +91 {ph.display}
                       </a>
@@ -123,20 +123,20 @@ export function QuoteAndContactSection() {
               {/* Official Email */}
               <div>
                 <div className="flex items-center justify-between mb-2">
-                  <p className="text-xs font-mono uppercase tracking-wider text-slate-400">
+                  <p className="text-xs font-mono uppercase tracking-wider text-slate-500 font-semibold">
                     Official Email
                   </p>
                   <button
                     type="button"
                     onClick={() => copyText('email', CONTACT_DETAILS.emailLower)}
-                    className="text-[11px] font-mono font-semibold text-amber-400 hover:text-amber-300 cursor-pointer"
+                    className="text-[11px] font-mono font-bold text-[#D62828] hover:text-[#991B1B] cursor-pointer"
                   >
                     {copiedKey === 'email' ? 'Copied' : 'Copy Email'}
                   </button>
                 </div>
                 <a
                   href={`mailto:${CONTACT_DETAILS.emailLower}`}
-                  className="block px-4 py-3.5 rounded-xl bg-[#0C111C] hover:bg-[#1E1A26] border border-white/10 hover:border-[#D62828] transition-all duration-300 font-mono text-xs sm:text-sm font-bold text-white break-all"
+                  className="block px-4 py-3.5 rounded-xl bg-slate-50 hover:bg-red-50 border border-slate-200 hover:border-[#D62828] transition-all duration-300 font-mono text-xs sm:text-sm font-bold text-slate-900 break-all"
                 >
                   {CONTACT_DETAILS.email}
                 </a>
@@ -147,15 +147,15 @@ export function QuoteAndContactSection() {
                 <button
                   type="button"
                   onClick={() => copyText('gst', CONTACT_DETAILS.gstNo)}
-                  className="text-left px-4 py-3 rounded-xl bg-[#0C111C] hover:bg-[#1E1A26] border border-white/10 hover:border-[#D62828] transition-all duration-300 cursor-pointer"
+                  className="text-left px-4 py-3 rounded-xl bg-slate-50 hover:bg-red-50 border border-slate-200 hover:border-[#D62828] transition-all duration-300 cursor-pointer"
                 >
-                  <div className="flex items-center justify-between text-[10px] text-slate-400 mb-0.5">
+                  <div className="flex items-center justify-between text-[10px] text-slate-500 font-semibold mb-0.5">
                     <span>GST NO</span>
-                    <span className="text-amber-400">
+                    <span className="text-[#D62828] font-bold">
                       {copiedKey === 'gst' ? 'Copied' : 'Copy'}
                     </span>
                   </div>
-                  <span className="text-xs sm:text-sm font-bold text-slate-100 break-all">
+                  <span className="text-xs sm:text-sm font-bold text-slate-900 break-all">
                     {CONTACT_DETAILS.gstNo}
                   </span>
                 </button>
@@ -163,24 +163,24 @@ export function QuoteAndContactSection() {
                 <button
                   type="button"
                   onClick={() => copyText('pan', CONTACT_DETAILS.panNo)}
-                  className="text-left px-4 py-3 rounded-xl bg-[#0C111C] hover:bg-[#1E1A26] border border-white/10 hover:border-[#D62828] transition-all duration-300 cursor-pointer"
+                  className="text-left px-4 py-3 rounded-xl bg-slate-50 hover:bg-red-50 border border-slate-200 hover:border-[#D62828] transition-all duration-300 cursor-pointer"
                 >
-                  <div className="flex items-center justify-between text-[10px] text-slate-400 mb-0.5">
+                  <div className="flex items-center justify-between text-[10px] text-slate-500 font-semibold mb-0.5">
                     <span>PAN NO</span>
-                    <span className="text-amber-400">
+                    <span className="text-[#D62828] font-bold">
                       {copiedKey === 'pan' ? 'Copied' : 'Copy'}
                     </span>
                   </div>
-                  <span className="text-xs sm:text-sm font-bold text-slate-100">
+                  <span className="text-xs sm:text-sm font-bold text-slate-900">
                     {CONTACT_DETAILS.panNo}
                   </span>
                 </button>
               </div>
 
               {/* Working Hours & Service Coverage */}
-              <div className="rounded-xl bg-[#090C12]/70 border border-white/10 p-4 space-y-1.5 text-xs sm:text-sm">
-                <p className="text-slate-200 font-semibold">{CONTACT_DETAILS.workingHours}</p>
-                <p className="text-slate-400">Serving: {CONTACT_DETAILS.serviceArea}</p>
+              <div className="rounded-xl bg-slate-100 border border-slate-200 p-4 space-y-1 text-xs sm:text-sm">
+                <p className="text-slate-900 font-bold">{CONTACT_DETAILS.workingHours}</p>
+                <p className="text-slate-600">Serving: {CONTACT_DETAILS.serviceArea}</p>
               </div>
             </div>
 
@@ -196,46 +196,46 @@ export function QuoteAndContactSection() {
               </a>
               <a
                 href={`mailto:${CONTACT_DETAILS.emailLower}`}
-                className="inline-flex items-center justify-center px-5 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-semibold text-sm sm:text-base transition-all"
+                className="inline-flex items-center justify-center px-5 py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm sm:text-base transition-all"
               >
                 Send Email
               </a>
             </div>
           </motion.div>
 
-          {/* Right Panel: Workshop Address & Interactive Map */}
+          {/* Right Panel: White Workshop Address & Interactive Map Card */}
           <motion.div
             initial={{ opacity: 0, x: 20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, amount: 0.15 }}
-            className="lg:col-span-6 rounded-2xl bg-[#141C2B] hover:bg-[#192235] border border-white/15 hover:border-[#D62828] hover:shadow-[0_18px_42px_-10px_rgba(214,40,40,0.35)] p-6 sm:p-8 flex flex-col justify-between gap-5 shadow-2xl transition-all duration-300"
+            className="lg:col-span-6 rounded-2xl bg-white hover:bg-red-50/40 border-2 border-slate-200 hover:border-[#D62828] hover:shadow-[0_18px_42px_-10px_rgba(214,40,40,0.38)] p-5 sm:p-8 flex flex-col justify-between gap-5 shadow-2xl transition-all duration-300"
           >
             <div className="space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <p className="text-xs font-mono uppercase tracking-wider text-amber-400 font-bold">
+                <p className="text-xs font-mono uppercase tracking-wider text-[#D62828] font-bold">
                   Workshop Address
                 </p>
-                <span className="text-[11px] font-mono px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-slate-300">
+                <span className="text-[11px] font-mono font-semibold px-2.5 py-1 rounded-full bg-slate-100 border border-slate-200 text-slate-700">
                   Bhosari MIDC • Pune
                 </span>
               </div>
 
-              <div className="rounded-xl bg-[#D62828]/12 border border-[#D62828]/40 p-4">
-                <p className="text-base sm:text-lg text-white font-bold leading-relaxed">
+              <div className="rounded-xl bg-red-50 border border-red-200 p-4">
+                <p className="text-base sm:text-lg text-slate-900 font-bold leading-relaxed">
                   {CONTACT_DETAILS.addressLine1}
                 </p>
-                <p className="text-base sm:text-lg text-slate-200 font-semibold leading-relaxed">
+                <p className="text-base sm:text-lg text-slate-700 font-semibold leading-relaxed">
                   {CONTACT_DETAILS.addressLine2}
                 </p>
               </div>
             </div>
 
             {/* Embedded Google Map */}
-            <div className="relative flex-1 min-h-[250px] sm:min-h-[290px] rounded-xl overflow-hidden border border-white/10 bg-[#090C12]">
+            <div className="relative flex-1 min-h-[240px] sm:min-h-[290px] rounded-xl overflow-hidden border border-slate-200 bg-slate-100">
               <iframe
                 title="Shiv Enterprises Workshop Location — Bhosari, Pune"
                 src="https://maps.google.com/maps?q=Gulve+Vasti+Anand+Nagar+Bhosari+Pune+411026&t=&z=15&ie=UTF8&iwloc=&output=embed"
-                className="w-full h-full min-h-[250px] sm:min-h-[290px] border-0 grayscale-[20%] contrast-[1.05]"
+                className="w-full h-full min-h-[240px] sm:min-h-[290px] border-0"
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
               />
@@ -245,7 +245,7 @@ export function QuoteAndContactSection() {
               href={CONTACT_DETAILS.mapsQuery}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full inline-flex items-center justify-center px-5 py-3.5 rounded-xl bg-white/10 hover:bg-[#D62828] border border-white/15 hover:border-[#D62828] text-white font-bold text-sm sm:text-base transition-all"
+              className="w-full inline-flex items-center justify-center px-5 py-3.5 rounded-xl bg-slate-900 hover:bg-[#D62828] text-white font-bold text-sm sm:text-base transition-all"
             >
               Open Directions in Google Maps
             </a>

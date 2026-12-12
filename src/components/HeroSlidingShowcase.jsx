@@ -74,8 +74,8 @@ export function HeroSlidingShowcase({
       </button>
 
       {/* Prominent Animated Title directly on the sliding image + Indicator Dots */}
-      <div className="absolute bottom-16 sm:bottom-20 inset-x-0 z-30 px-4 sm:px-6 lg:px-8 pointer-events-none">
-        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row sm:items-end justify-between gap-4 sm:pr-16">
+      <div className="absolute bottom-14 sm:bottom-18 inset-x-0 z-30 px-4 sm:px-6 lg:px-8 pointer-events-none">
+        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row sm:items-end justify-between gap-4 sm:pr-20">
           <div className="sm:ml-auto text-left sm:text-right pointer-events-auto">
             <AnimatePresence mode="wait">
               <motion.div

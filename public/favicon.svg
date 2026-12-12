@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="35%" r="70%">
+      <stop offset="0%" stop-color="#1A2232"/>
+      <stop offset="100%" stop-color="#090C12"/>
+    </radialGradient>
+    <radialGradient id="tilak" cx="38%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#FF6B6B"/>
+      <stop offset="50%" stop-color="#D62828"/>
+      <stop offset="100%" stop-color="#7F1D1D"/>
+    </radialGradient>
+  </defs>
+  <rect width="120" height="120" rx="26" fill="url(#bg)" stroke="#D62828" stroke-width="4.5"/>
+  <circle cx="60" cy="60" r="48" fill="none" stroke="#334155" stroke-width="1.2" stroke-dasharray="8 5"/>
+  <!-- Trishul -->
+  <path d="M60 22 L60 88" stroke="#F8FAFC" stroke-width="4" stroke-linecap="round"/>
+  <path d="M36 32 C35 48, 46 53, 60 53 C74 53, 85 48, 84 32" fill="none" stroke="#F8FAFC" stroke-width="4" stroke-linecap="round"/>
+  <rect x="55" y="50.5" width="10" height="4" rx="2" fill="#F59E0B"/>
+  <path d="M60 11 L65.5 25 L60 22.5 L54.5 25 Z" fill="#F8FAFC"/>
+  <path d="M36 22 L41.5 33.5 L36 31.5 L30.5 33.5 Z" fill="#F8FAFC"/>
+  <path d="M84 22 L89.5 33.5 L84 31.5 L78.5 33.5 Z" fill="#F8FAFC"/>
+  <!-- Tapered Tripundra -->
+  <path d="M24 61 Q60 64.5 96 61 Q60 71 24 61 Z" fill="#F8FAFC"/>
+  <path d="M20 71.5 Q60 75 100 71.5 Q60 82 20 71.5 Z" fill="#F8FAFC"/>
+  <path d="M26 82 Q60 85.5 94 82 Q60 92 26 82 Z" fill="#F8FAFC"/>
+  <!-- Tilak -->
+  <circle cx="60" cy="73.5" r="9.5" fill="url(#tilak)" stroke="#FCA5A5" stroke-width="0.8"/>
+</svg>
